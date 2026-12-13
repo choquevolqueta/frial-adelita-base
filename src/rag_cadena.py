@@ -17,7 +17,7 @@ from typing import Any
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import Runnable, RunnableLambda, RunnablePassthrough
 
-from src import config
+from src import config, datos
 from src.llm import obtener_modelo_chat
 from src.metricas import guardar_jsonl, medir, resumir_uso
 from src.prevencion_prompt_inyection import (
@@ -63,18 +63,26 @@ class ServicioRAG:
             )
             documentos = retriever.invoke(pregunta)
 
-        # Etapa 2: seguridad de documentos + armado del prompt
+        # Etapa 2: datos exactos + seguridad de documentos + armado del prompt
+        with medir(tiempos, "datos"):
+            datos_negocio = datos.formatear_datos_negocio()
+            hay_datos_exactos = datos.hay_datos()
+
         with medir(tiempos, "armado_prompt"):
             documentos, descartados = filtrar_documentos(documentos)
             contexto, citas = formatear_contexto(documentos)
             mensajes = PROMPT_RAG.invoke(
-                {"contexto": contexto, "pregunta": pregunta}
+                {
+                    "datos_negocio": datos_negocio,
+                    "contexto": contexto,
+                    "pregunta": pregunta,
+                }
             )
 
-        # Etapa 3: generación (solo si quedó contexto útil)
+        # Etapa 3: generación (si hay contexto documental o datos exactos)
         mensaje_ia = None
         with medir(tiempos, "generacion"):
-            if documentos:
+            if documentos or hay_datos_exactos:
                 mensaje_ia = self.modelo.invoke(mensajes)
 
         respuesta = (
@@ -147,8 +155,13 @@ def construir_cadena_lcel(retriever: Runnable, modelo: Any) -> Runnable:
     la ruta recomendada para producción es ``ServicioRAG.consultar``.
     """
     solo_contexto = RunnableLambda(lambda docs: formatear_contexto(docs)[0])
+    datos_negocio = RunnableLambda(lambda _: datos.formatear_datos_negocio())
     return (
-        {"contexto": retriever | solo_contexto, "pregunta": RunnablePassthrough()}
+        {
+            "contexto": retriever | solo_contexto,
+            "pregunta": RunnablePassthrough(),
+            "datos_negocio": datos_negocio,
+        }
         | PROMPT_RAG
         | modelo
         | StrOutputParser()

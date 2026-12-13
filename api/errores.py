@@ -10,6 +10,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from src import config
 from src.config import ConfiguracionError
 from src.prevencion_prompt_inyection import IntentoDeInyeccionError
 from src.rag_indexer import VectorStoreVacio
@@ -73,7 +74,7 @@ async def error_interno(request, exc: Exception):
     return error(
         500,
         "error_interno",
-        "Ocurrió un error inesperado. Comunicate con el equipo del local.",
+        f"Ocurrió un error inesperado. Comunicate con {config.REPRESENTANTE}.",
     )
 
 

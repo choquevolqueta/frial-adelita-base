@@ -13,4 +13,4 @@ efectivo y QR.
 ## Precio y comprobante
 
 El precio vigente se confirma al momento de la compra. Cualquier duda sobre el
-monto o el comprobante se consulta con el equipo del local.
+monto o el comprobante se consulta con el representante de ventas.

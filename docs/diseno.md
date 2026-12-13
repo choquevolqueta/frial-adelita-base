@@ -13,15 +13,22 @@ cuando se quiera llevar RAG al bot original.
 
 - **Documentos** (políticas, procedimientos, FAQ larga) → RAG con citas.
 - **Datos exactos y cambiantes** (precios, stock, horario real, pedidos) → base
-  de datos / confirmación con el equipo.
+  de datos / confirmación con el representante de ventas.
+
+La base dummy `data/frial_adelita.db` se genera con
+`python scripts/crear_db_dummy.py`; `src/datos.py` la lee en solo lectura y
+arma el bloque `<datos_exactos>` del prompt. Para producción, `DB_DATOS` se
+apunta a la base real y se adaptan las consultas si cambia el esquema.
 
 Meter precios u horarios en el corpus los vuelve ambiguos y desactualizados.
 
 ## 3. Estructura por capas
 
 - `api/`: contrato HTTP, validación y errores.
-- `src/`: configuración, LLM, prompts, seguridad, indexador, cadena y métricas.
+- `src/`: configuración, LLM, prompts, seguridad, indexador, cadena, datos y métricas.
 - `docs/corpus/`: conocimiento editable.
+- `data/`: base SQLite dummy con precios y horarios.
+- `scripts/`: creación de la base dummy.
 - `tests/`: red de seguridad sin llamadas reales al LLM.
 
 ## 4. Indexación idempotente
@@ -33,7 +40,8 @@ corpus; `--reiniciar` reconstruye todo.
 ## 5. Defensa en capas
 
 1. `system` vs `human`: las reglas fijas no se mezclan con datos del usuario.
-2. `<contexto>`: delimita la información recuperada.
+2. `<datos_exactos>` y `<contexto>`: delimitan los datos de la base y la
+   información recuperada.
 3. Regex: bloquea patrones conocidos en la pregunta y descarta documentos
    sospechosos antes de armar el prompt.
 
@@ -48,3 +56,10 @@ por consulta. El costo no incluye los embeddings del indexador.
 
 Este repo no importa nada de `chatbot_negocio` y no comparte su SQLite ni su
 bridge. Es un laboratorio de RAG que después se puede portar al bot real.
+
+## 8. Representante configurable
+
+`REPRESENTANTE` y `TELEFONO_REPRESENTANTE` viven en `.env`. Los prompts y los
+mensajes de error usan la frase configurada (por defecto, "el representante de
+ventas"); el teléfono queda listo para cuando se conecte la capa de envío de
+WhatsApp. En el corpus se sigue hablando del rol, no de una persona fija.

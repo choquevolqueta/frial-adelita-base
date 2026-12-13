@@ -16,6 +16,12 @@ __pycache__/
 # Base vectorial generada (se reconstruye con el indexador)
 chroma_db/
 
+# Base dummy de datos exactos (se reconstruye con scripts/crear_db_dummy.py)
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+
 # Logs generados en ejecución
 logs/*
 !logs/.gitkeep

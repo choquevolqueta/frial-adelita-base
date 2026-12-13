@@ -28,9 +28,11 @@ class FakeVectorStore:
 class FakeModelo:
     def __init__(self):
         self.llamadas = 0
+        self.ultimo = None
 
     def invoke(self, mensajes):
         self.llamadas += 1
+        self.ultimo = mensajes
         return AIMessage(
             content="No hacemos delivery; la venta es en el local [1].",
             usage_metadata={
@@ -98,3 +100,39 @@ def test_documento_con_inyeccion_se_descarta():
     assert resultado["respuesta"] == SIN_INFORMACION
     assert resultado["metricas"]["chunks_descartados"] == 1
     assert modelo.llamadas == 0
+
+
+def test_prompt_incluye_datos_exactos(tmp_path, monkeypatch):
+    from src import config
+    from src.datos_dummy import crear_db
+
+    ruta = tmp_path / "frial_adelita.db"
+    crear_db(ruta)
+    monkeypatch.setattr(config, "DB_DATOS", ruta)
+
+    modelo = FakeModelo()
+    servicio = ServicioRAG(FakeVectorStore([_documento()]), modelo, registrar=False)
+    servicio.consultar("¿Hacen delivery?")
+
+    contenido = " ".join(mensaje.content for mensaje in modelo.ultimo.to_messages())
+    assert "Precios de referencia" in contenido
+    assert "Estado ahora" in contenido
+
+
+def test_sin_documentos_pero_con_datos_exactos_llama_al_modelo(
+    tmp_path, monkeypatch
+):
+    from src import config
+    from src.datos_dummy import crear_db
+
+    ruta = tmp_path / "frial_adelita.db"
+    crear_db(ruta)
+    monkeypatch.setattr(config, "DB_DATOS", ruta)
+
+    modelo = FakeModelo()
+    servicio = ServicioRAG(FakeVectorStore([]), modelo, registrar=False)
+    resultado = servicio.consultar("¿Cuánto está la pierna?")
+
+    assert modelo.llamadas == 1
+    assert resultado["respuesta"]
+    assert resultado["fuentes"] == []

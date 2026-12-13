@@ -20,15 +20,27 @@ load_dotenv(RAIZ_PROYECTO / ".env")
 
 
 def _ruta(nombre: str, por_defecto: Path) -> Path:
-    """Lee una ruta de entorno; si está vacía usa el valor por defecto."""
+    """Lee una ruta de entorno; las relativas se resuelven contra la raíz."""
     valor = os.getenv(nombre)
-    return Path(valor) if valor else por_defecto
+    if not valor:
+        return por_defecto
+    ruta = Path(valor)
+    return ruta if ruta.is_absolute() else RAIZ_PROYECTO / ruta
 
 
 # Carpetas
 CARPETA_CORPUS: Path = _ruta("CARPETA_CORPUS", RAIZ_PROYECTO / "docs" / "corpus")
 CARPETA_VECTORSTORE: Path = _ruta("CARPETA_VECTORSTORE", RAIZ_PROYECTO / "chroma_db")
 CARPETA_LOGS: Path = _ruta("CARPETA_LOGS", RAIZ_PROYECTO / "logs")
+
+# Base de datos de datos exactos (precios y horarios). La dummy se genera con
+# scripts/crear_db_dummy.py; para producción se apunta DB_DATOS a la DB real.
+DB_DATOS: Path = _ruta("DB_DATOS", RAIZ_PROYECTO / "data" / "frial_adelita.db")
+
+# Representante que recibe los avisos. Es una frase completa para los
+# mensajes: "el representante de ventas", "Juan", "la Sra. Ana", etc.
+REPRESENTANTE: str = os.getenv("REPRESENTANTE") or "el representante de ventas"
+TELEFONO_REPRESENTANTE: str = os.getenv("TELEFONO_REPRESENTANTE", "")
 
 # Modelos de Gemini
 MODELO_CHAT: str = os.getenv("MODELO_CHAT", "gemini-3.8-flash")

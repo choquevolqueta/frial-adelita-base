@@ -12,15 +12,17 @@ El RAG no "aprende" solo: recupera fragmentos de los documentos que estén en
 4. **Repetí el tema en el texto.** "Para reservas, el cliente indica…" ayuda a
    que el fragmento tenga contexto propio.
 5. **No inventes datos.** Si no sabés una política, escribí que se confirma con
-   el equipo; no pongas precios, horarios ni condiciones inventadas.
+   el representante de ventas; no pongas precios, horarios ni condiciones inventadas.
 6. **Precios y horarios no van acá.** Cambian todos los días; esos datos salen
-   de la base o se confirman con el equipo.
+   de la base o se confirman con el representante de ventas.
 7. **Usá los nombres que usa el cliente.** Si un corte tiene alias
    ("paleta/brazo"), mencionalos.
 8. **Sin datos personales ni secretos.** Nada de teléfonos de admin, claves ni
    conversaciones reales.
 9. **Markdown limpio.** Evitá tablas complejas que se corten mal al dividir.
 10. **Vigencia.** Si una política cambia, actualizá el documento y reindexá.
+11. **Decí "representante de ventas"**, no "equipo": es la persona/variable que
+    recibe el mensaje y a la que se deriva el caso.
 
 ## Altas, cambios y bajas
 
@@ -38,3 +40,7 @@ El RAG no "aprende" solo: recupera fragmentos de los documentos que estén en
 | Descripción de productos y cortes | Stock disponible |
 | Garantías, cambios y reclamos | Horario real de hoy |
 | FAQ y explicaciones largas | Pedidos e historial de un cliente |
+
+Los datos exactos (precios, horarios y fechas especiales) viven en la base
+SQLite dummy. Ver [`../data/README.md`](../data/README.md) y
+`src/datos_dummy.py` para editarlos.

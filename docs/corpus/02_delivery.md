@@ -6,9 +6,9 @@ Por ahora Frial Adelita no hace delivery. La venta es únicamente en el local.
 
 ## Si el cliente no puede acercarse
 
-El equipo puede conversar con la persona para ver si existe alguna alternativa
+El representante de ventas puede conversar con la persona para ver si existe alguna alternativa
 para esa compra. No se debe prometer un envío a domicilio ni un horario de
-entrega que el equipo no haya confirmado.
+entrega que el representante de ventas no haya confirmado.
 
 ## Retiro en el local
 
