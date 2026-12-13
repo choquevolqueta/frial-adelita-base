@@ -1,0 +1,28 @@
+# Entorno virtual
+venv/
+.venv/
+env/
+
+# Secretos (nunca se suben)
+.env
+*.key
+
+# Cachés y compilados
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Base vectorial generada (se reconstruye con el indexador)
+chroma_db/
+
+# Logs generados en ejecución
+logs/*
+!logs/.gitkeep
+*.log
+
+# Sistema operativo / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
