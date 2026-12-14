@@ -20,21 +20,23 @@ Chasquipampa, Zona Sur, La Paz, Bolivia.
 
 ## ¿Puedo reservar o apartar?
 
-Sí, se puede coordinar un pedido con el equipo indicando producto, cantidad y
-fecha. La confirmación depende de la disponibilidad y la aceptación del equipo
+Sí, se puede coordinar un pedido con el representante de ventas indicando
+producto, cantidad y fecha. La confirmación depende de la disponibilidad y la
+aceptación del representante de ventas.
 Siempre se pide el pago de un adelanto par asegurar la reserva. Sin embargo eso lo coordina el representante de ventas, no el bot
 
 ## ¿El precio de la reserva queda fijo?
 
 No automáticamente. El precio vigente se confirma al momento de la compra o
-cuando el equipo cierra la coordinación.
+cuando el representante de ventas cierra la coordinación.
 
 ## ¿Cómo consulto el horario?
 
-El horario puede variar. Conviene confirmar con el equipo del local o revisar
-el horario vigente publicado por Frial Adelita.
+El horario puede variar. Conviene confirmar con el representante de ventas del
+local o revisar el horario vigente publicado por Frial Adelita.
 
 ## ¿Cómo hago un reclamo?
 
-Comunicándose con el equipo por el número de contacto del local. Cada caso se
-revisa con el equipo y el asistente no decide reembolsos por su cuenta.
+Comunicándose con el representante de ventas por el número de contacto del
+local. Cada caso se revisa con el representante de ventas y el asistente no
+decide reembolsos por su cuenta.

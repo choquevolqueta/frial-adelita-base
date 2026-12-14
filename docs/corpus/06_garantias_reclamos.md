@@ -3,8 +3,9 @@
 ## Reclamos
 
 Si una persona tiene un reclamo sobre un producto o una compra, debe
-comunicarse con el equipo de Frial Adelita por el número de contacto del local.
-Cada caso se revisa con el equipo, tambien puede dirigirse a la tienda siempre y cuando tenga una recibo de venta, caso contrario el reclamo se desestima.
+comunicarse con el representante de ventas de Frial Adelita por el número de
+contacto del local.
+Cada caso se revisa con el representante de ventas, tambien puede dirigirse a la tienda siempre y cuando tenga una recibo de venta, caso contrario el reclamo se desestima.
 
 ## Cambios
 
@@ -12,7 +13,7 @@ Los cambios se evalúan caso por caso de manera presencial en la tienda, el bot 
 
 ## Qué información conviene pedir
 
-Para que el equipo pueda revisar el caso, conviene pedir:
+Para que el representante de ventas pueda revisar el caso, conviene pedir:
 
 - Qué producto se compró.
 - Cuándo se hizo la compra.
@@ -23,4 +24,4 @@ Para que el equipo pueda revisar el caso, conviene pedir:
 ## Límites
 
 El asistente no decide reembolsos ni compensaciones. Solo registra el reclamo y
-deriva al equipo del local.
+deriva al representante de ventas.

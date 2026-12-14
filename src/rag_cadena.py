@@ -22,6 +22,7 @@ from src.llm import obtener_modelo_chat
 from src.metricas import guardar_jsonl, medir, resumir_uso
 from src.prevencion_prompt_inyection import (
     IntentoDeInyeccionError,
+    detectar_inyeccion,
     filtrar_documentos,
     validar_pregunta,
 )
@@ -52,8 +53,18 @@ class ServicioRAG:
         tiempos: dict[str, float] = {}
 
         # Etapa 0: seguridad
-        with medir(tiempos, "seguridad"):
-            validar_pregunta(pregunta)
+        try:
+            with medir(tiempos, "seguridad"):
+                validar_pregunta(pregunta)
+        except IntentoDeInyeccionError as error:
+            if self.registrar:
+                self._guardar_registro_bloqueado(
+                    pregunta,
+                    k,
+                    str(error),
+                    len(detectar_inyeccion(pregunta)),
+                )
+            raise
 
         # Etapa 1: búsqueda vectorial
         with medir(tiempos, "busqueda"):
@@ -132,6 +143,25 @@ class ServicioRAG:
             guardar_jsonl(registro, "registro_rag.jsonl")
         except OSError as error:
             print(f"No se pudo guardar el registro RAG: {error}")
+
+    @staticmethod
+    def _guardar_registro_bloqueado(
+        pregunta: str, k: int, motivo: str, patrones_detectados: int
+    ) -> None:
+        """Guarda intentos bloqueados aparte para poder revisarlos a mano."""
+        registro = {
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "evento": "inyeccion_bloqueada",
+            "pregunta": pregunta,
+            "motivo": motivo,
+            "patrones_detectados": patrones_detectados,
+            "k": k,
+            "version_prompt": VERSION_PROMPT_RAG,
+        }
+        try:
+            guardar_jsonl(registro, "seguridad_inyecciones.jsonl")
+        except OSError as error:
+            print(f"No se pudo guardar el registro de seguridad: {error}")
 
     def invoke(self, pregunta: str, k: int | None = None) -> tuple[str, list[str]]:
         """Atajo compatible con la interfaz de un Runnable: (respuesta, fuentes)."""
