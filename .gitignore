@@ -1,17 +1,29 @@
-# Entorno virtual
+# Entornos virtuales
 venv/
 .venv/
 env/
 
 # Secretos (nunca se suben)
 .env
+.env.*
+!.env.example
 *.key
+*.pem
+credenciales.json
 
 # Cachés y compilados
 __pycache__/
 *.py[cod]
+*$py.class
 *.egg-info/
+.eggs/
+build/
+dist/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
 # Base vectorial generada (se reconstruye con el indexador)
 chroma_db/
@@ -26,9 +38,14 @@ data/*.db-shm
 logs/*
 !logs/.gitkeep
 *.log
+*.jsonl
+
+# Docker local
+compose.override.yml
 
 # Sistema operativo / editor
 .DS_Store
 Thumbs.db
+desktop.ini
 .vscode/
 .idea/

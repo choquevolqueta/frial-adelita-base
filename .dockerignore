@@ -1,0 +1,54 @@
+# Contexto de build de la API de Frial Adelita (la raíz del repo).
+
+# Git / editor / sistema
+.git
+.gitignore
+.gitattributes
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secretos
+.env
+.env.*
+*.key
+*.pem
+credenciales.json
+
+# Entornos y cachés
+venv
+.venv
+env
+__pycache__
+*.py[cod]
+*.egg-info
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage
+htmlcov
+
+# RAG / runtime
+chroma_db
+logs
+*.jsonl
+*.log
+data/*.db
+data/*.db-*
+
+# No hacen falta en la imagen
+tests
+frontend
+README.md
+compose.yml
+compose.override.yml
+.python-version
+scripts/iniciar.ps1
+scripts/iniciar.sh
+
+# Documentación: solo el corpus
+docs/*
+!docs/corpus
+!docs/corpus/**
